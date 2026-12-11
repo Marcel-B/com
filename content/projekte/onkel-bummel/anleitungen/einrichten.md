@@ -5,11 +5,14 @@ datum: 2026-11-04
 reihenfolge: 1
 ---
 
+**Stand Dezember 2026:** Diese Anleitung richtet den letzten öffentlichen Stand des Servers ein (.NET). Er läuft,
+bekommt aber keine Updates mehr, auch keine Sicherheitsupdates.
+
 Onkel Bummel nimmt Nachrichten von deinen Skripten und Diensten an, hebt sie mit Bildern auf und schickt sie als
 Push aufs iPhone. Der Server läuft zu Hause in einem Container auf Proxmox und ist nur in deinem Tailnet erreichbar.
 Diese Anleitung führt vom leeren Proxmox-Host bis zur ersten Nachricht auf dem Handy. Alle Einzelheiten stehen im
-[README](https://github.com/Marcel-B/onkel-bummel#readme) und in der
-[Spezifikation](https://github.com/Marcel-B/onkel-bummel/blob/main/docs/SPEC.md).
+[README](https://github.com/Marcel-B/onkel-bummel/tree/dotnet-server#readme) und in der
+[Spezifikation](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/docs/SPEC.md).
 
 ## Was du brauchst
 
@@ -51,12 +54,13 @@ den Server und startet ihn. Starte es in der Shell des Proxmox-Hosts:
 TS_AUTHKEY=tskey-auth-... \
 OIDC_ISSUER=https://identity.<dein-tailnet>.ts.net \
 OIDC_WEB_CLIENT_SECRET=<secret-von-onkel-bummel-web> \
-bash <(curl -fsSL https://raw.githubusercontent.com/Marcel-B/onkel-bummel/main/deploy/proxmox/create-lxc.sh)
+REPO_BRANCH=dotnet-server \
+bash <(curl -fsSL https://raw.githubusercontent.com/Marcel-B/onkel-bummel/dotnet-server/deploy/proxmox/create-lxc.sh)
 ```
 
 Ohne weitere Angaben bekommt der Container die nächste freie ID, den Namen `onkel-bummel` und seine Adresse per DHCP.
 Weitere Variablen wie `CTID`, `IP` und `GATEWAY` stehen im
-[README zu Proxmox](https://github.com/Marcel-B/onkel-bummel/blob/main/deploy/proxmox/README.md). Bricht das Skript ab,
+[README zu Proxmox](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/deploy/proxmox/README.md). Bricht das Skript ab,
 rufst du es mit derselben `CTID=…` noch einmal auf; es macht dort weiter, wo es stehen geblieben ist.
 
 Am Ende stehen die Adressen da. Öffne die App-Adresse im Browser: Du landest beim Identity-Server, und nach der
@@ -144,7 +148,7 @@ Backup__Passphrase=<optional, verschlüsselt die Archive>
 Der Ordner `Backups` muss es schon geben. Jede Nacht um 03:30 lädt der Server Datenbank und Anhänge als ZIP hoch, eines
 pro Wochentag und eines pro Monat. Heb die Passphrase außerhalb des Containers auf, etwa im Passwortmanager. Wie du
 eine Sicherung zurückspielst, steht im
-[README zu Proxmox](https://github.com/Marcel-B/onkel-bummel/blob/main/deploy/proxmox/README.md#sicherung-in-die-nextcloud).
+[README zu Proxmox](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/deploy/proxmox/README.md#sicherung-in-die-nextcloud).
 
 ## Updates
 

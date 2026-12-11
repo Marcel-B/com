@@ -5,6 +5,9 @@ datum: 2026-11-04
 reihenfolge: 2
 ---
 
+**Stand Dezember 2026:** Diese Anleitung richtet den letzten öffentlichen Stand des Servers ein (.NET). Er läuft,
+bekommt aber keine Updates mehr, auch keine Sicherheitsupdates.
+
 Für Onkel Bummel brauchst du weder Proxmox noch einen eigenen Identity-Server. Auf jedem Rechner mit Docker läuft der
 Server mit einem einzigen Befehl, und angemeldet wird mit einem Zugangsschlüssel, den der Server selbst anlegt. Das
 reicht, um Nachrichten aus Skripten und Diensten zu sammeln, im Browser zu lesen und zu durchsuchen. Wie der Betrieb
@@ -21,7 +24,7 @@ Leg einen Ordner an, hol die Compose-Datei hinein und starte den Server:
 
 ```sh
 mkdir onkel-bummel && cd onkel-bummel
-curl -fsSLO https://raw.githubusercontent.com/Marcel-B/onkel-bummel/main/deploy/eigener-server/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Marcel-B/onkel-bummel/dotnet-server/deploy/eigener-server/docker-compose.yml
 docker compose up -d
 ```
 

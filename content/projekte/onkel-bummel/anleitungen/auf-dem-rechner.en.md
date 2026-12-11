@@ -3,6 +3,9 @@ titel: Onkel Bummel on your own computer
 beschreibung: Start the notification service with Docker and without an identity server, sign in with the access key and send the first message from a script.
 ---
 
+**As of December 2026:** This guide sets up the last public version of the server (.NET). It works, but no longer
+gets updates, including security updates.
+
 You need neither Proxmox nor an identity server of your own for Onkel Bummel. On any computer with Docker the server
 starts with a single command, and you sign in with an access key the server creates itself. That is enough to collect
 messages from scripts and services and to read and search them in the browser. How it runs with an identity server,
@@ -19,7 +22,7 @@ Create a folder, fetch the Compose file into it and start the server:
 
 ```sh
 mkdir onkel-bummel && cd onkel-bummel
-curl -fsSLO https://raw.githubusercontent.com/Marcel-B/onkel-bummel/main/deploy/eigener-server/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Marcel-B/onkel-bummel/dotnet-server/deploy/eigener-server/docker-compose.yml
 docker compose up -d
 ```
 

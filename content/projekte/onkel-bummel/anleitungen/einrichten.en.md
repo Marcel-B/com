@@ -3,11 +3,14 @@ titel: Setting up Onkel Bummel
 beschreibung: Set up your own notification service in a Proxmox container, with sign-in through your identity server, access through Tailscale, first messages from scripts and Grafana, and the iPhone app.
 ---
 
+**As of December 2026:** This guide sets up the last public version of the server (.NET). It works, but no longer
+gets updates, including security updates.
+
 Onkel Bummel accepts messages from your scripts and services, keeps them along with their pictures and sends them to
 your iPhone as push notifications. The server runs at home in a container on Proxmox and can only be reached in your
 tailnet. This guide takes you from an empty Proxmox host to the first message on your phone. All the details are in
-the [README](https://github.com/Marcel-B/onkel-bummel#readme) and the
-[specification](https://github.com/Marcel-B/onkel-bummel/blob/main/docs/SPEC.md) (both in German).
+the [README](https://github.com/Marcel-B/onkel-bummel/tree/dotnet-server#readme) and the
+[specification](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/docs/SPEC.md) (both in German).
 
 ## What you need
 
@@ -49,12 +52,13 @@ and starts it. Run it in the shell of the Proxmox host:
 TS_AUTHKEY=tskey-auth-... \
 OIDC_ISSUER=https://identity.<your-tailnet>.ts.net \
 OIDC_WEB_CLIENT_SECRET=<secret-of-onkel-bummel-web> \
-bash <(curl -fsSL https://raw.githubusercontent.com/Marcel-B/onkel-bummel/main/deploy/proxmox/create-lxc.sh)
+REPO_BRANCH=dotnet-server \
+bash <(curl -fsSL https://raw.githubusercontent.com/Marcel-B/onkel-bummel/dotnet-server/deploy/proxmox/create-lxc.sh)
 ```
 
 Without further settings, the container gets the next free ID, the name `onkel-bummel` and its address by DHCP.
 Further variables such as `CTID`, `IP` and `GATEWAY` are listed in the
-[Proxmox README](https://github.com/Marcel-B/onkel-bummel/blob/main/deploy/proxmox/README.md). If the script stops,
+[Proxmox README](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/deploy/proxmox/README.md). If the script stops,
 run it again with the same `CTID=…`; it carries on where it left off.
 
 At the end, the addresses are shown. Open the app address in your browser: you land at the identity server, and after
@@ -140,7 +144,7 @@ Backup__Passphrase=<optional, encrypts the archives>
 The folder `Backups` must already exist. Every night at 03:30, the server uploads the database and attachments as a
 ZIP, one per weekday and one per month. Keep the passphrase outside the container, for example in your password
 manager. How to restore a backup is described in the
-[Proxmox README](https://github.com/Marcel-B/onkel-bummel/blob/main/deploy/proxmox/README.md#sicherung-in-die-nextcloud).
+[Proxmox README](https://github.com/Marcel-B/onkel-bummel/blob/dotnet-server/deploy/proxmox/README.md#sicherung-in-die-nextcloud).
 
 ## Updates
 
